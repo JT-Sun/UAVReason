@@ -1,20 +1,20 @@
-# UAVReason
+# UAVReason Data Guide
+
+[Project home](README.md) · [中文](README_zh.md) · [Training and evaluation](docs/REPRODUCTION.md)
 
 **Can Vision-Language Models Think from the Sky? Unifying UAV Reasoning and Generation**
 
 UAVReason is a multimodal aerial scene reasoning and generation dataset for nadir-view UAV images. It is built on UAVScenes RGB images and provides VQA / caption annotations and additional depth data. The dataset can be used for UAV scene understanding, spatial reasoning, temporal reasoning, heading reasoning, depth-aware perception, and cross-modal generation.
 
-> Please replace all paths according to your local environment.
+> For BAGEL training, start with the automated data preparation in the [reproduction guide](docs/REPRODUCTION.md). This page also describes the manual conversion workflow.
 
 ## Links
 
 - Paper: https://arxiv.org/abs/2604.05377
 - Code: https://github.com/JT-Sun/UAVReason
-- UAVReason HF repo: https://huggingface.co/datasets/jarvissun/UAVReason
+- UAVReason HF repo: https://huggingface.co/datasets/jarvissun/UAVReason_vqa
 - UAVReason depth: https://huggingface.co/datasets/jarvissun/UAVReason_depth
 - UAVScenes: https://github.com/sijieaaa/UAVScenes
-
-> If the Hugging Face repositories are renamed or reorganized, please replace the links with the latest release URLs.
 
 ## Data Components
 
@@ -247,3 +247,7 @@ torchrun \
   year={2026}
 }
 ```
+
+## Training and evaluation
+
+See the [reproduction guide](docs/REPRODUCTION.md) for dataset preparation, BAGEL training, inference, and metric protocols.

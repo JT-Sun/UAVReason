@@ -1,20 +1,20 @@
-# UAVReason
+# UAVReason 数据指南
+
+[项目首页](README.md) · [English](README_en.md) · [训练与评测指南](docs/REPRODUCTION.md)
 
 **Can Vision-Language Models Think from the Sky? Unifying UAV Reasoning and Generation**
 
 UAVReason 是一个面向无人机俯视视角的多模态推理与生成数据集，基于 UAVScenes RGB 图像构建，并提供 VQA / Caption 标注和深度数据，可用于 UAV 场景理解、空间推理、时序推理、航向推理、深度感知和跨模态生成等任务。
 
-> 请根据本地环境替换 README 中的所有路径。
+> BAGEL 训练请从[复现指南](docs/REPRODUCTION.md)的自动数据准备入口开始。下文保留手工转换示例。
 
 ## Links
 
 - Paper: https://arxiv.org/abs/2604.05377
 - Code: https://github.com/JT-Sun/UAVReason
-- UAVReason HF repo: https://huggingface.co/datasets/jarvissun/UAVReason
+- UAVReason HF repo: https://huggingface.co/datasets/jarvissun/UAVReason_vqa
 - UAVReason depth: https://huggingface.co/datasets/jarvissun/UAVReason_depth
 - UAVScenes: https://github.com/sijieaaa/UAVScenes
-
-> 如果 Hugging Face 仓库后续重命名或拆分，请将上述链接替换为最新地址。
 
 ## Data Components
 
@@ -247,3 +247,7 @@ torchrun \
   year={2026}
 }
 ```
+
+## 训练、推理与评测
+
+从公开数据整理训练和测试清单、运行 BAGEL 和解释评测结果，请见[复现指南](docs/REPRODUCTION.md)。

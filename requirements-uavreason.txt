@@ -1,0 +1,7 @@
+# Install BAGEL's own requirements in a compatible CUDA environment first.
+pyarrow
+PyYAML
+scipy
+torchmetrics==1.6.3
+torch-fidelity==0.3.0
+lpips==0.1.4
