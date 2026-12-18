@@ -49,16 +49,24 @@ CUDA_VISIBLE_DEVICES=0 python evaluation/evaluate.py \
 
 Scores are written to `$PREDICTIONS/metrics/summary.json`. The segmentation scorer uses a 256×256 grid. For image-generation metrics, append the relevant flags to the scoring command.
 
-| Metric | Flags |
-| --- | --- |
-| KID | `--eval-kid --kid-subset-size 1000 --inception-local "$INCEPTION_WEIGHTS"` |
-| CLIP | `--eval-clip --clip-local "$CLIP_MODEL"` |
-| Paired image metrics | `--eval-paired --dino-local "$DINO_MODEL" --vgg-local "$VGG_WEIGHTS"` |
+| Metric | Download | Flags |
+| --- | --- | --- |
+| KID | [Inception v3 weights](https://github.com/toshas/torch-fidelity/releases/download/v0.2.0/weights-inception-2015-12-05-6726825d.pth) | `--eval-kid --kid-subset-size 1000 --inception-local "$INCEPTION_WEIGHTS"` |
+| CLIP | [CLIP ViT-B/32](https://huggingface.co/openai/clip-vit-base-patch32) | `--eval-clip --clip-local "$CLIP_MODEL"` |
+| Paired image metrics | [DINOv2 Small](https://huggingface.co/facebook/dinov2-small) · [VGG16 weights](https://download.pytorch.org/models/vgg16-397923af.pth) | `--eval-paired --dino-local "$DINO_MODEL" --vgg-local "$VGG_WEIGHTS"` |
 
 <details>
 <summary>Optional semantic judge and LiDAR depth scoring</summary>
 
-The [local judge](../evaluation/judge.py) uses a separate Transformers 4.57.1 environment and a model that fits on one GPU. Its manifest needs `id`, `task`, `sequence`, `subtype`, `question`, `images`, and `gt`. Each prediction goes in `$JUDGE_INPUT/$MODEL_LABEL/ID.json` with the same question, images, and reference plus an `answer` field.
+**Paper judge.** The main-table LLM-J protocol specifies Qwen3-VL-235B. The [Qwen3-VL-235B-A22B-Instruct model card](https://huggingface.co/Qwen/Qwen3-VL-235B-A22B-Instruct) provides multi-GPU deployment instructions. Use the published [judge rubric](../evaluation/judge_rubric.py) when applying the paper protocol.
+
+```bash
+hf download Qwen/Qwen3-VL-235B-A22B-Instruct --local-dir ./models/Qwen3-VL-235B-A22B-Instruct
+```
+
+**Single-GPU judge.** The [local script](../evaluation/judge.py) loads the model on one GPU. The supplementary runs used [Qwen3-VL-8B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) in a separate Transformers 4.57.1 environment. Set `JUDGE_MODEL` to the downloaded model directory.
+
+The judge manifest needs `id`, `task`, `sequence`, `subtype`, `question`, `images`, and `gt`. Each prediction goes in `$JUDGE_INPUT/$MODEL_LABEL/ID.json` with the same question, images, and reference plus an `answer` field.
 
 ```bash
 python evaluation/judge.py "$JUDGE_MANIFEST" "$JUDGE_INPUT" "$JUDGE_OUTPUT" \
