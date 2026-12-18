@@ -10,8 +10,6 @@ Jintao Sun · Gangyi Ding · Donglin Di · Hu Zhang · Zhedong Zheng
 
 [![Paper](https://img.shields.io/badge/Paper-arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2604.05377)
 [![Hugging Face datasets](https://img.shields.io/badge/Hugging%20Face-Datasets-ffd21e?style=flat-square)](#datasets-and-model)
-[![BAGEL](https://img.shields.io/badge/Backbone-BAGEL-4075d4?style=flat-square)](https://github.com/bytedance-seed/BAGEL)
-[![Reproduction](https://img.shields.io/badge/Guide-Reproduction-15846c?style=flat-square)](docs/REPRODUCTION.md)
 
 [Datasets and model](#datasets-and-model) · [Quick start](#quick-start) · [Code layout](#code-layout) · [中文数据指南](README_zh.md)
 
